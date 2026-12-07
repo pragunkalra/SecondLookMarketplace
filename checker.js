@@ -45,10 +45,18 @@ const Checker = (() => {
      Company pages below were checked against each CPSC notice's "Consumer Contact" in Dec 2026; other recalls link to their notice. */
   const FP = { firm: "Fisher-Price (Mattel)", url: "https://www.service.mattel.com", where: "click “Recalls & Safety Alerts”", phone: "866-812-6518", how: "a refund or voucher" };
   const IKEA = { firm: "IKEA", url: "https://ikea.us/IKEA2016DresserRecall", where: "", phone: "866-856-4532", how: "a refund or a free wall-anchoring kit" };
+  const NOTE7 = { firm: "Samsung", url: "https://www.samsung.com", where: "", phone: "844-365-6197", how: "a refund or a replacement phone" };
+  const KIDDE = { firm: "Kidde", url: "https://www.kidde.com/home-safety/en/us/support/product-alerts/", where: "", phone: "800-880-6788", how: "a free replacement extinguisher" };
   const BOPPY = { firm: "The Boppy Company", url: "https://www.boppy.com", where: "click “Recall & Safety Alert”", phone: "800-416-1355", how: "a refund" };
   const COMPANY = { "19105": FP, "23088": FP, "18040": IKEA, "16204": IKEA, "21198": BOPPY, "W23-219": BOPPY,
     "22200": { firm: "UPPAbaby (now handles 4moms)", url: "https://uppababy.com/mamaroo-4moms-recall/", where: "", phone: "844-823-3132", how: "a free strap fastener" },
-    "23201": { firm: "Peloton", url: "https://www.onepeloton.com", where: "click “Product Recalls” at the bottom of the page", phone: "866-679-9129", how: "a free replacement seat post" } };
+    "23201": { firm: "Peloton", url: "https://www.onepeloton.com", where: "click “Product Recalls” at the bottom of the page", phone: "866-679-9129", how: "a free replacement seat post" },
+    "21128": { firm: "Peloton", url: "https://www.onepeloton.com", where: "click “Product Recalls” at the bottom of the page", phone: "866-679-9129", how: "a free rear guard repair" },
+    "16266": NOTE7, "17011": NOTE7,
+    "25063": { firm: "Stanley", url: "https://www.stanley1913tmrecall.expertinquiry.com", where: "", phone: "866-792-5445", how: "a free replacement lid" },
+    "27055": { firm: "Bodum USA", url: "https://www.bodumfrenchpressrecall.expertinquiry.com", where: "", phone: "888-879-8213", how: "a free plastic stirring spoon and warning label" },
+    "25193": { firm: "Segway", url: "https://service.segway.com/recall", where: "", phone: "800-914-6110", how: "a free maintenance kit" },
+    "15079": KIDDE };
   const firmOf = r => { const m = /^(?:CPSC,?\s+(?:and\s+)?)?(.{2,60}?)\s+(?:Recalls|Reannounces|Expands|Announces)\b/.exec(r.t || "") || /Recalled by\s+(.{2,60}?)(?:\s+Due\b|;|$)/.exec(r.t || ""); return m ? m[1].trim() : ""; };
   const kindOf = t => /refund/i.test(t) ? "Refund" : /repair|fix|retrofit|kit|fastener|seat post|anchor/i.test(t) ? "Free repair" : /replac/i.test(t) ? "Replacement" : "";
   function pathway(h) {

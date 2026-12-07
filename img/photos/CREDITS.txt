@@ -1,19 +1,34 @@
 Listing photos in this folder come from Pexels (https://www.pexels.com) and are free to use under the Pexels License.
 They are cropped to squares. The products, sellers and prices in the demo are made up; the photos only stand in for them.
+cat-*.jpg are stand-in photos per category, shown when a listing has no photo or a photo file is missing.
 
 sleeper: https://www.pexels.com/photo/6849260/
-airwrap: https://www.pexels.com/photo/20246363/
+note7: https://www.pexels.com/photo/215582/, https://www.pexels.com/photo/215579/
+lounger: https://www.pexels.com/photo/769585/
+bodum: https://www.pexels.com/photo/22608921/, https://www.pexels.com/photo/22608915/
+crib: https://www.pexels.com/photo/4713256/, https://www.pexels.com/photo/4713247/
+stanley: https://www.pexels.com/photo/19155039/
+segway: https://www.pexels.com/photo/36023592/
 malm: https://www.pexels.com/photo/8135253/
-civic: https://www.pexels.com/photo/15107428/, https://www.pexels.com/photo/14930920/
+peloton: https://www.pexels.com/photo/38882512/
+tread: https://www.pexels.com/photo/5411023/
+kidde: https://www.pexels.com/photo/28703860/
+swing: https://www.pexels.com/photo/6693335/
+airwrap: https://www.pexels.com/photo/20246363/
+civic: https://www.pexels.com/photo/15107428/, https://www.pexels.com/photo/14930920/, https://www.pexels.com/photo/14033783/
+jordans: https://www.pexels.com/photo/15298949/
 armchair: https://www.pexels.com/photo/18721873/
 bike: https://www.pexels.com/photo/92633/
-swing: https://www.pexels.com/photo/6693335/
-jordans: https://www.pexels.com/photo/15298949/
-crib: https://www.pexels.com/photo/4713256/, https://www.pexels.com/photo/4713247/
 plant: https://www.pexels.com/photo/8790104/
-peloton: https://www.pexels.com/photo/38882512/
 table: https://www.pexels.com/photo/8113036/
 tv: https://www.pexels.com/photo/6020432/
 desk: https://www.pexels.com/photo/8001034/
-lounger: https://www.pexels.com/photo/769585/
 lamp: https://www.pexels.com/photo/12543225/
+cat-vehicles: https://www.pexels.com/photo/34404246/
+cat-baby: https://www.pexels.com/photo/7491421/
+cat-home: https://www.pexels.com/photo/3965520/
+cat-electronics: https://www.pexels.com/photo/19866446/
+cat-apparel: https://www.pexels.com/photo/31688982/
+cat-sports: https://www.pexels.com/photo/544997/
+cat-garden: https://www.pexels.com/photo/5858229/
+cat-beauty: https://www.pexels.com/photo/32641724/

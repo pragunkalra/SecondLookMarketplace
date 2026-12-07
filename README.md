@@ -1,6 +1,6 @@
 # Second Look · Marketplace demo
 
-A student concept for a class project (Group 8): Second Look checks Marketplace-style listings for recalls, fakes and scams before the buyer pays. Not Facebook, and not affiliated with or endorsed by Meta, CPSC or NHTSA. Listings, people, prices and labels are made up; product photos are illustrations.
+A student concept for a class project (Group 8): Second Look checks Marketplace-style listings for recalls, fakes and scams before the buyer pays. Not Facebook, and not affiliated with or endorsed by Meta, CPSC or NHTSA. Listings, people, prices and labels are made up; product photos are free stock photos from Pexels that stand in for the items.
 
 Everything runs in the browser, so any static host works (GitHub Pages, Netlify). Open `index.html` through a web server, not by double-clicking it.
 
@@ -15,25 +15,6 @@ Demo path: open the baby rocker sleeper, the newborn lounger (recall pathway), t
 
 ## Real photos
 
-Put real listing photos in `img/photos/`, named after the listing and photo number, as .jpg. Each one replaces its illustration; anything missing keeps the illustration. Square photos look best.
-
-| Listing | Files |
-|---|---|
-| Baby rocker sleeper | sleeper-1.jpg, sleeper-2.jpg |
-| Dyson Airwrap, sealed | airwrap-1.jpg, airwrap-2.jpg |
-| IKEA MALM dresser | malm-1.jpg, malm-2.jpg |
-| 2014 Honda Civic | civic-1.jpg, civic-2.jpg |
-| Velvet armchair | armchair-1.jpg, armchair-2.jpg |
-| Road bike | bike-1.jpg, bike-2.jpg |
-| Baby swing seat | swing-1.jpg |
-| Jordan 1 sneakers | jordans-1.jpg, jordans-2.jpg |
-| Drop-side crib | crib-1.jpg, crib-2.jpg |
-| Monstera plant | plant-1.jpg, plant-2.jpg |
-| Peloton bike | peloton-1.jpg, peloton-2.jpg |
-| Oak table and chairs | table-1.jpg, table-2.jpg |
-| Samsung TV | tv-1.jpg, tv-2.jpg |
-| Standing desk | desk-1.jpg, desk-2.jpg |
-| Arc lamp | lamp-1.jpg, lamp-2.jpg |
-| Newborn lounger | lounger-1.jpg |
+Listing photos live in `img/photos/`, named after the listing and photo number (`sleeper-1.jpg`, `sleeper-2.jpg`, …). To swap one, replace the file with another square .jpg of the same name. If a file is missing, the page shows its category's stand-in photo (`cat-<category>.jpg`). Credits are in `img/photos/CREDITS.txt`. Recalled and banned listings come first in `data.js`, so they lead the feed.
 
 Verdicts come from the listing text and label photos, not from these pictures, so any similar-looking photo works.

@@ -7,7 +7,8 @@ const ic = k => `<span class="i">${ICONS[k] || ""}</span>`;
 const money = n => n ? "$" + Number(n).toLocaleString("en-US") : "Free";
 const num = v => { const n = parseFloat(String(v ?? "").replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; };
 const CATNAME = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
-const CATART = { vehicles: "car", baby: "swing", home: "armchair", electronics: "tv", apparel: "sneaker", sports: "bike", garden: "plant", beauty: "styler" };
+// A stand-in photo per category (img/photos/cat-<category>.jpg): used when a listing has no photo or a photo file is missing
+const CATPHOTO = c => `img/photos/cat-${CATS.some(([k]) => k === c) ? c : "home"}.jpg`;
 const fmtDate = d => { const [y, m, dd] = String(d).split("-").map(Number); return new Date(y, (m || 1) - 1, dd || 1).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
 const timeStr = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
@@ -43,17 +44,17 @@ function logDecision(L, a, by = "Second Look", note = "") {
 }
 
 /* ---------- small pieces ---------- */
-document.addEventListener("error", e => { if (e.target?.classList?.contains("real")) e.target.remove(); }, true); // no real photo: keep the illustration
-for (const L of LISTINGS) L.photos.forEach((p, i) => { if (p.art) p.slot = `img/photos/${L.id}-${i + 1}.jpg`; });
-function art(p, cls = "") {
+// A listing photo that fails to load swaps to its category's stand-in photo; if that fails too, the grey tile shows
+document.addEventListener("error", e => { const t = e.target; if (!t?.classList?.contains("real")) return; if (t.dataset.fb && !t.dataset.tried) { t.dataset.tried = "1"; t.src = t.dataset.fb; } else t.remove(); }, true);
+for (const L of LISTINGS) L.photos.forEach(p => { if (/^img\/photos\//.test(p.img || "")) p.fb = CATPHOTO(L.cat); });
+function art(p) {
   if (!p) return "";
-  // A real photo saved as img/photos/<listing>-<n>.jpg covers the illustration; if there's no such file, the illustration shows
-  const real = p.slot && /^img\/photos\/[\w-]+\.jpg$/.test(p.slot) ? `<img class="real" src="${p.slot}" alt="Listing photo" loading="lazy">` : "";
-  if (p.art) return `<svg class="${cls}" viewBox="${p.zoom ? "60 80 280 280" : "0 0 400 400"}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration">${ART[p.art] || ""}</svg>${real}`;
   const src = p.img || p.data || "";
+  if (/^img\/photos\/[\w-]+\.jpg$/.test(src)) // a real listing photo
+    return `<img class="real" src="${src}"${p.fb && p.fb !== src ? ` data-fb="${p.fb}"` : ""} alt="Listing photo" loading="lazy">`;
   return /^(img\/[\w.-]+|data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+)$/.test(src) ? `<img src="${esc(src)}" alt="${p.label ? "Photo of the product label" : "Listing photo"}" loading="lazy">` : "";
 }
-const firstPhoto = L => (L.photos && L.photos[0]) || { art: CATART[L.cat] || "armchair" };
+const firstPhoto = L => (L.photos && L.photos[0]) || { img: CATPHOTO(L.cat) };
 const badge = a => `<span class="badge ${a.badge.tone}">${ic("shield")}${esc(a.badge.label)}</span>`;
 const riskWord = v => v >= 50 ? "High" : v >= 20 ? "Some concern" : "Low";
 const bar = v => `<span class="bar"><i class="${v >= 50 ? "hi" : v >= 20 ? "mid" : ""}" style="width:${Math.max(4, Math.min(100, v))}%"></i></span>`;
@@ -144,7 +145,7 @@ function browse(cat, q) {
   <div class="hdr"><h2>${head}</h2><a href="#/" data-soon="Location">${ic("pin")} Seattle · 40 mi</a></div>
   ${rows.length ? `<div class="grid">${rows.map(([L, a]) => `<a class="tile" href="#/item/${esc(L.id)}"><div class="ph">${art(firstPhoto(L))}${badge(a)}</div><div class="pr">${money(L.price)}</div><div class="tt">${esc(L.title)}</div><div class="lo">${esc(L.loc)}</div></a>`).join("")}</div>`
     : `<p class="empty">No listings match. <a class="sub" href="#/" style="text-decoration:underline">Browse all</a></p>`}
-  <p class="fine">Made-up listings for a class demo; product photos are illustrations. Badges come from Second Look's real rule checks and recall search, run in your browser.</p>`;
+  <p class="fine">Made-up listings for a class demo; product photos are stock photos (Pexels) standing in for the items. Badges come from Second Look's real rule checks and recall search, run in your browser.</p>`;
 }
 
 /* ---------- the Second Look card ---------- */
@@ -224,7 +225,7 @@ function itemPage(id) {
       <div class="hrl"></div>
       <h3>Seller information</h3>
       <div class="seller"><span class="av">${esc(initials(L.seller?.name))}</span><div><b>${esc(L.seller?.name || "Seller")}</b><div class="meta">Joined in ${esc(L.seller?.joined || "")} · ${L.seller?.ratings ? esc(L.seller.ratings) + " ratings" : "No ratings yet"}</div></div></div>
-      <p class="fine">Concept demo: a made-up listing; the photos are illustrations${hasLabel(L) ? " and a made-up label" : ""}. Second Look's verdict above is computed live from the listing.</p>
+      <p class="fine">Concept demo: a made-up listing; the photos are stock photos standing in for the item${hasLabel(L) ? ", plus a made-up label" : ""}. Second Look's verdict above is computed live from the listing.</p>
     </div>
   </div>`;
 }
@@ -442,7 +443,7 @@ function sellWire() {
     const a = Checker.analyze(L, S.ix, { source: "posted", ocr, photos: ctx.photos.length, loading: !S.ix && !S.loadErr, loadErr: S.loadErr,
       reader: busy ? { state: "busy", from: "your photo", pct: ctx.pct || 0 } : ctx.photos.length ? { state: "done", from: "your photos" } : { state: "none" } });
     const p0 = ctx.photos[0];
-    $("#preview").innerHTML = `<div class="ph">${p0 ? `<img src="${esc(p0.url)}" alt="">` : art({ art: CATART[L.cat] })}${L.title || ocr ? badge(a) : ""}</div><div class="pvb"><div class="pr">${money(L.price)}</div><div class="tt">${esc(L.title || "Title")}</div><div class="lo">Listed just now in ${esc(L.loc)}</div></div>`;
+    $("#preview").innerHTML = `<div class="ph">${p0 ? `<img src="${esc(p0.url)}" alt="">` : art({ img: CATPHOTO(L.cat) })}${L.title || ocr ? badge(a) : ""}</div><div class="pvb"><div class="pr">${money(L.price)}</div><div class="tt">${esc(L.title || "Title")}</div><div class="lo">Listed just now in ${esc(L.loc)}</div></div>`;
     if (progressOnly) return;
     $("#nudge").innerHTML = nudge(L, a, busy, ocr);
     const btn = $("#publish"); btn.textContent = ["block", "hold"].includes(a.policy.action) ? "Submit for review" : "Publish"; btn.className = "btn " + (["block", "hold"].includes(a.policy.action) ? "red" : "blue");
@@ -466,10 +467,10 @@ function sellWire() {
     L.ocr = photoText(ctx);
     L.id = "u" + Date.now().toString(36); L.ago = "just now";
     L.photos = [];
-    if (ctx.photos[0]) { try { L.photos.push({ data: await thumbData(ctx.photos[0].file) }); } catch { /* keep the illustration */ } }
+    if (ctx.photos[0]) { try { L.photos.push({ data: await thumbData(ctx.photos[0].file) }); } catch { /* keep the category stand-in photo */ } }
     for (const p of ctx.photos.slice(1)) if (p.text) L.photos.push({ data: await thumbData(p.file).catch(() => ""), label: true });
     L.photos = L.photos.filter(p => p.data);
-    if (!L.photos.length) L.photos = [{ art: CATART[L.cat] || "armchair" }];
+    if (!L.photos.length) L.photos = [{ img: CATPHOTO(L.cat) }];
     const a = an(L, "posted");
     S.user.unshift(L);
     const held = ["block", "hold"].includes(a.policy.action);
@@ -660,7 +661,7 @@ function howPage() {
       <li>Open the <a href="#/item/lounger" style="text-decoration:underline">newborn lounger</a>: every unit was recalled, so the card shows the recall pathway, with a link to the company's recall page.</li>
       <li><a href="#/sell" style="text-decoration:underline">Create a listing</a> to see the seller nudge, then check the <a href="#/review" style="text-decoration:underline">review queue</a> and <a href="#/audit" style="text-decoration:underline">audit log</a>.</li></ul></div>
     <div class="card" style="margin-top:20px"><h2>About this demo</h2>
-      <p class="small">Student concept for a class project (Group 8). Not Facebook, and not affiliated with or endorsed by Meta, Facebook, CPSC or NHTSA. Listings, people, prices and labels are made up; product photos are illustrations.</p>
+      <p class="small">Student concept for a class project (Group 8). Not Facebook, and not affiliated with or endorsed by Meta, Facebook, CPSC or NHTSA. Listings, people, prices and labels are made up; product photos are free stock photos from Pexels that stand in for the items.</p>
       <p class="small">Recall data: U.S. CPSC recalls and product warnings via <a href="https://github.com/usv240/still-recalled" target="_blank" rel="noopener" style="text-decoration:underline">Still Recalled</a> (Apache 2.0)${S.newest ? `, through ${esc(fmtDate(S.newest))}` : ""}. Photo text: <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" style="text-decoration:underline">Tesseract.js</a> (Apache 2.0). Icons: Font Awesome Free (CC BY 4.0). Listing photos: <a href="https://www.pexels.com" target="_blank" rel="noopener" style="text-decoration:underline">Pexels</a> (Pexels License); the listings themselves are made up. Vehicle recalls: <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener" style="text-decoration:underline">NHTSA</a>.</p>
       <p><button class="btn" id="resetDemo">${ic("undo")} Reset the demo</button></p></div>
   </div>`;
@@ -698,7 +699,7 @@ $("#view").addEventListener("click", e => {
   if (act === "read" && L) { delete S.ocr[L.id]; S.openEv = true; return readLabels(L); }
   if (act === "ai" && L && S.sample) {
     (async () => { try { toast("Asking the AI photo reader…", "ai"); const blobs = []; for (const p of L.photos) if (p.img) blobs.push(await (await fetch(p.img)).blob());
-      if (!blobs.length) { toast("This listing has no photo files to read; its pictures are illustrations.", "info"); return; }
+      if (!blobs.length) { toast("This listing has no label photo to read.", "info"); return; }
       const txt = await aiRead(blobs); S.ocr[L.id] = { state: "done", text: [S.ocr[L.id]?.text, txt].filter(Boolean).join("\n"), from: "the photos (AI reader)" }; refreshCard(L); } catch { toast("The AI photo reader isn't available right now.", "warn"); } })();
     return;
   }
