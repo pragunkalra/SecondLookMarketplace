@@ -43,9 +43,13 @@ function logDecision(L, a, by = "Second Look", note = "") {
 }
 
 /* ---------- small pieces ---------- */
+document.addEventListener("error", e => { if (e.target?.classList?.contains("real")) e.target.remove(); }, true); // no real photo: keep the illustration
+for (const L of LISTINGS) L.photos.forEach((p, i) => { if (p.art) p.slot = `img/photos/${L.id}-${i + 1}.jpg`; });
 function art(p, cls = "") {
   if (!p) return "";
-  if (p.art) return `<svg class="${cls}" viewBox="${p.zoom ? "60 80 280 280" : "0 0 400 400"}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration">${ART[p.art] || ""}</svg>`;
+  // A real photo saved as img/photos/<listing>-<n>.jpg covers the illustration; if there's no such file, the illustration shows
+  const real = p.slot && /^img\/photos\/[\w-]+\.jpg$/.test(p.slot) ? `<img class="real" src="${p.slot}" alt="Listing photo" loading="lazy">` : "";
+  if (p.art) return `<svg class="${cls}" viewBox="${p.zoom ? "60 80 280 280" : "0 0 400 400"}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration">${ART[p.art] || ""}</svg>${real}`;
   const src = p.img || p.data || "";
   return /^(img\/[\w.-]+|data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+)$/.test(src) ? `<img src="${esc(src)}" alt="${p.label ? "Photo of the product label" : "Listing photo"}" loading="lazy">` : "";
 }
@@ -657,7 +661,7 @@ function howPage() {
       <li><a href="#/sell" style="text-decoration:underline">Create a listing</a> to see the seller nudge, then check the <a href="#/review" style="text-decoration:underline">review queue</a> and <a href="#/audit" style="text-decoration:underline">audit log</a>.</li></ul></div>
     <div class="card" style="margin-top:20px"><h2>About this demo</h2>
       <p class="small">Student concept for a class project (Group 8). Not Facebook, and not affiliated with or endorsed by Meta, Facebook, CPSC or NHTSA. Listings, people, prices and labels are made up; product photos are illustrations.</p>
-      <p class="small">Recall data: U.S. CPSC recalls and product warnings via <a href="https://github.com/usv240/still-recalled" target="_blank" rel="noopener" style="text-decoration:underline">Still Recalled</a> (Apache 2.0)${S.newest ? `, through ${esc(fmtDate(S.newest))}` : ""}. Photo text: <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" style="text-decoration:underline">Tesseract.js</a> (Apache 2.0). Icons: Font Awesome Free (CC BY 4.0). Vehicle recalls: <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener" style="text-decoration:underline">NHTSA</a>.</p>
+      <p class="small">Recall data: U.S. CPSC recalls and product warnings via <a href="https://github.com/usv240/still-recalled" target="_blank" rel="noopener" style="text-decoration:underline">Still Recalled</a> (Apache 2.0)${S.newest ? `, through ${esc(fmtDate(S.newest))}` : ""}. Photo text: <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener" style="text-decoration:underline">Tesseract.js</a> (Apache 2.0). Icons: Font Awesome Free (CC BY 4.0). Listing photos: <a href="https://www.pexels.com" target="_blank" rel="noopener" style="text-decoration:underline">Pexels</a> (Pexels License); the listings themselves are made up. Vehicle recalls: <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener" style="text-decoration:underline">NHTSA</a>.</p>
       <p><button class="btn" id="resetDemo">${ic("undo")} Reset the demo</button></p></div>
   </div>`;
 }

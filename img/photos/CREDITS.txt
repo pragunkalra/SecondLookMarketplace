@@ -1,0 +1,19 @@
+Listing photos in this folder come from Pexels (https://www.pexels.com) and are free to use under the Pexels License.
+They are cropped to squares. The products, sellers and prices in the demo are made up; the photos only stand in for them.
+
+sleeper: https://www.pexels.com/photo/6849260/
+airwrap: https://www.pexels.com/photo/20246363/
+malm: https://www.pexels.com/photo/8135253/
+civic: https://www.pexels.com/photo/15107428/, https://www.pexels.com/photo/14930920/
+armchair: https://www.pexels.com/photo/18721873/
+bike: https://www.pexels.com/photo/92633/
+swing: https://www.pexels.com/photo/6693335/
+jordans: https://www.pexels.com/photo/15298949/
+crib: https://www.pexels.com/photo/4713256/, https://www.pexels.com/photo/4713247/
+plant: https://www.pexels.com/photo/8790104/
+peloton: https://www.pexels.com/photo/38882512/
+table: https://www.pexels.com/photo/8113036/
+tv: https://www.pexels.com/photo/6020432/
+desk: https://www.pexels.com/photo/8001034/
+lounger: https://www.pexels.com/photo/769585/
+lamp: https://www.pexels.com/photo/12543225/
